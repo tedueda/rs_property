@@ -16,19 +16,15 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Pencil, Loader2 } from 'lucide-react'
 
 const DEMO_ACCOUNTS: BankAccount[] = [
-  { id: '1', company_id: '1', bank_name: '三井住友銀行', branch_name: '大阪中央支店', account_type: 'ordinary', account_number: '1234567', account_holder: '林建設', current_balance: 15800000, created_at: '', updated_at: '' },
-  { id: '2', company_id: '1', bank_name: 'りそな銀行', branch_name: '本町支店', account_type: 'ordinary', account_number: '2345678', account_holder: '林建設', current_balance: 8200000, created_at: '', updated_at: '' },
-  { id: '3', company_id: '2', bank_name: '三菱UFJ銀行', branch_name: '梅田支店', account_type: 'ordinary', account_number: '3456789', account_holder: 'NYコーポ', current_balance: 12500000, created_at: '', updated_at: '' },
-  { id: '4', company_id: '3', bank_name: '関西みらい銀行', branch_name: '天王寺支店', account_type: 'checking', account_number: '4567890', account_holder: 'オーナーズ', current_balance: 3200000, created_at: '', updated_at: '' },
+  { id: '1', company_id: '1', bank_name: '三井住友銀行', branch_name: '大阪中央支店', account_type: 'ordinary', account_number: '1234567', account_holder: 'RS', current_balance: 15800000, created_at: '', updated_at: '' },
+  { id: '2', company_id: '1', bank_name: 'りそな銀行', branch_name: '本町支店', account_type: 'ordinary', account_number: '2345678', account_holder: 'RS', current_balance: 8200000, created_at: '', updated_at: '' },
 ]
 
 const DEMO_TRANSACTIONS: BankTransaction[] = [
   { id: '1', bank_account_id: '1', transaction_date: '2025-04-01', transaction_type: 'deposit', description: '家賃入金（3月分）', amount: 2100000, balance_after: 15800000, created_at: '', updated_at: '' },
   { id: '2', bank_account_id: '1', transaction_date: '2025-04-05', transaction_type: 'withdrawal', description: '経費支払い アスクル', amount: 32000, balance_after: 15768000, created_at: '', updated_at: '' },
   { id: '3', bank_account_id: '2', transaction_date: '2025-04-10', transaction_type: 'withdrawal', description: '銀行返済 住宅ローン', amount: 500000, balance_after: 7700000, created_at: '', updated_at: '' },
-  { id: '4', bank_account_id: '3', transaction_date: '2025-04-15', transaction_type: 'deposit', description: '家賃入金（4月分）', amount: 1400000, balance_after: 13900000, created_at: '', updated_at: '' },
   { id: '5', bank_account_id: '1', transaction_date: '2025-04-20', transaction_type: 'withdrawal', description: '給与支払い', amount: 650000, balance_after: 15118000, created_at: '', updated_at: '' },
-  { id: '6', bank_account_id: '4', transaction_date: '2025-04-22', transaction_type: 'withdrawal', description: '修繕費 外壁工事', amount: 350000, balance_after: 2850000, created_at: '', updated_at: '' },
 ]
 
 interface TxForm {

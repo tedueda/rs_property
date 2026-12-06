@@ -16,19 +16,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Pencil, Trash2, Loader2, ArrowRight } from 'lucide-react'
 
 const DEMO_ACCOUNTS: BankAccount[] = [
-  { id: '1', company_id: '1', bank_name: '三井住友銀行', branch_name: '大阪中央支店', account_type: 'ordinary', account_number: '1234567', account_holder: '林建設', current_balance: 15800000, created_at: '', updated_at: '' },
-  { id: '2', company_id: '1', bank_name: 'りそな銀行', branch_name: '本町支店', account_type: 'ordinary', account_number: '2345678', account_holder: '林建設', current_balance: 8200000, created_at: '', updated_at: '' },
-  { id: '3', company_id: '2', bank_name: '三菱UFJ銀行', branch_name: '梅田支店', account_type: 'ordinary', account_number: '3456789', account_holder: 'NYコーポ', current_balance: 12500000, created_at: '', updated_at: '' },
-  { id: '4', company_id: '3', bank_name: '関西みらい銀行', branch_name: '天王寺支店', account_type: 'checking', account_number: '4567890', account_holder: 'オーナーズ', current_balance: 3200000, created_at: '', updated_at: '' },
-  { id: '5', company_id: '4', bank_name: '三井住友銀行', branch_name: '難波支店', account_type: 'ordinary', account_number: '5678901', account_holder: '株式会社照', current_balance: 6700000, created_at: '', updated_at: '' },
-  { id: '6', company_id: '5', bank_name: '池田泉州銀行', branch_name: '堺支店', account_type: 'ordinary', account_number: '6789012', account_holder: '株式会社A', current_balance: 2100000, created_at: '', updated_at: '' },
+  { id: '1', company_id: '1', bank_name: '三井住友銀行', branch_name: '大阪中央支店', account_type: 'ordinary', account_number: '1234567', account_holder: 'RS', current_balance: 15800000, created_at: '', updated_at: '' },
+  { id: '2', company_id: '1', bank_name: 'りそな銀行', branch_name: '本町支店', account_type: 'ordinary', account_number: '2345678', account_holder: 'RS', current_balance: 8200000, created_at: '', updated_at: '' },
 ]
 
 const DEMO_TRANSFERS: FundTransfer[] = [
   { id: '1', transfer_date: '2025-04-01', from_account_id: '1', to_account_id: '2', amount: 2000000, reason: '返済資金の移動', created_at: '', updated_at: '' },
-  { id: '2', transfer_date: '2025-04-05', from_account_id: '3', to_account_id: '4', amount: 500000, reason: '経費支払準備', created_at: '', updated_at: '' },
-  { id: '3', transfer_date: '2025-04-10', from_account_id: '1', to_account_id: '5', amount: 3000000, reason: '工事費用振替', created_at: '', updated_at: '' },
-  { id: '4', transfer_date: '2025-04-15', from_account_id: '2', to_account_id: '6', amount: 1000000, reason: '運転資金', created_at: '', updated_at: '' },
 ]
 
 interface TransferForm {

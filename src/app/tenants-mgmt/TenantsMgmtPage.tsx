@@ -15,8 +15,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Pencil, Trash2, Loader2 } from 'lucide-react'
 
 const DEMO_COMPANIES: Company[] = [
-  { id: '1', name: '林建設株式会社', created_at: '', updated_at: '' },
-  { id: '2', name: 'N・Yコーポレーション株式会社', created_at: '', updated_at: '' },
+  { id: '1', name: 'アールエス株式会社', created_at: '', updated_at: '' },
 ]
 
 const DEMO_ROOMS: Room[] = [
@@ -28,7 +27,6 @@ const DEMO_ROOMS: Room[] = [
 const DEMO_TENANTS: Tenant[] = [
   { id: '1', company_id: '1', room_id: '1', full_name: '田中太郎', tenant_name: '田中太郎', phone: '090-1234-5678', email: 'tanaka@example.com', emergency_contact: '田中花子 090-8765-4321', contract_start_date: '2023-04-01', contract_end_date: '2025-03-31', guarantor_company_name: '日本保証株式会社', notes: '', created_at: '', updated_at: '' },
   { id: '2', company_id: '1', room_id: '3', full_name: '佐藤次郎', tenant_name: '佐藤次郎', phone: '090-2345-6789', email: 'sato@example.com', emergency_contact: '佐藤美咲 090-7654-3210', contract_start_date: '2024-01-01', contract_end_date: '2025-12-31', guarantor_company_name: 'オリコ', notes: '', created_at: '', updated_at: '' },
-  { id: '3', company_id: '2', room_id: '4', full_name: '鈴木三郎', tenant_name: '鈴木三郎', phone: '080-3456-7890', email: 'suzuki@example.com', emergency_contact: '鈴木健太 080-6543-2109', contract_start_date: '2022-07-01', contract_end_date: '2024-06-30', guarantor_company_name: 'エポス保証', notes: '更新予定', created_at: '', updated_at: '' },
 ]
 
 interface TenantForm {

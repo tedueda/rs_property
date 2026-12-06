@@ -15,15 +15,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Pencil, Trash2, Loader2 } from 'lucide-react'
 
 const DEMO_COMPANIES: Company[] = [
-  { id: '1', name: '林建設株式会社', created_at: '', updated_at: '' },
-  { id: '2', name: 'N・Yコーポレーション株式会社', created_at: '', updated_at: '' },
-  { id: '3', name: '株式会社オーナーズ', created_at: '', updated_at: '' },
+  { id: '1', name: 'アールエス株式会社', created_at: '', updated_at: '' },
 ]
 
 const DEMO_PROPERTIES: Property[] = [
   { id: '1', company_id: '1', name: '林ビル本町', address: '大阪府大阪市中央区本町1-1-1', total_units: 20, management_start_date: '2020-04-01', notes: '本社ビル', created_at: '', updated_at: '' },
   { id: '2', company_id: '1', name: '林マンション難波', address: '大阪府大阪市浪速区難波2-2-2', total_units: 30, management_start_date: '2021-01-01', notes: '', created_at: '', updated_at: '' },
-  { id: '3', company_id: '2', name: 'NYコーポ梅田', address: '大阪府大阪市北区梅田3-3-3', total_units: 15, management_start_date: '2019-06-01', notes: '', created_at: '', updated_at: '' },
 ]
 
 interface PropertyForm {

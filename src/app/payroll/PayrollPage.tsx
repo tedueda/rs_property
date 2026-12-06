@@ -16,26 +16,17 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Pencil, Loader2 } from 'lucide-react'
 
 const DEMO_COMPANIES: Company[] = [
-  { id: '1', name: '林建設株式会社', created_at: '', updated_at: '' },
-  { id: '2', name: 'N・Yコーポレーション株式会社', created_at: '', updated_at: '' },
-  { id: '3', name: '株式会社オーナーズ', created_at: '', updated_at: '' },
-  { id: '4', name: '株式会社照', created_at: '', updated_at: '' },
+  { id: '1', name: 'アールエス株式会社', created_at: '', updated_at: '' },
 ]
 
 const DEMO_EMPLOYEES: Employee[] = [
   { id: '1', company_id: '1', employee_name: '田中太郎', status: 'active', created_at: '', updated_at: '' },
   { id: '2', company_id: '1', employee_name: '鈴木花子', status: 'active', created_at: '', updated_at: '' },
-  { id: '3', company_id: '2', employee_name: '佐藤一郎', status: 'active', created_at: '', updated_at: '' },
-  { id: '4', company_id: '3', employee_name: '山田次郎', status: 'on_leave', created_at: '', updated_at: '' },
-  { id: '5', company_id: '4', employee_name: '高橋美咲', status: 'active', created_at: '', updated_at: '' },
 ]
 
 const DEMO_PAYROLL: PayrollRecord[] = [
   { id: '1', company_id: '1', employee_id: '1', target_month: '2025-04', base_salary: 350000, allowance: 30000, deduction: 55000, net_payment: 325000, payment_date: '2025-04-25', status: 'paid', created_at: '', updated_at: '' },
   { id: '2', company_id: '1', employee_id: '2', target_month: '2025-04', base_salary: 300000, allowance: 20000, deduction: 48000, net_payment: 272000, payment_date: '2025-04-25', status: 'paid', created_at: '', updated_at: '' },
-  { id: '3', company_id: '2', employee_id: '3', target_month: '2025-04', base_salary: 280000, allowance: 15000, deduction: 42000, net_payment: 253000, payment_date: '2025-04-25', status: 'confirmed', created_at: '', updated_at: '' },
-  { id: '4', company_id: '3', employee_id: '4', target_month: '2025-04', base_salary: 260000, allowance: 10000, deduction: 38000, net_payment: 232000, status: 'draft', created_at: '', updated_at: '' },
-  { id: '5', company_id: '4', employee_id: '5', target_month: '2025-04', base_salary: 320000, allowance: 25000, deduction: 50000, net_payment: 295000, payment_date: '2025-04-25', status: 'confirmed', created_at: '', updated_at: '' },
 ]
 
 interface PayrollForm {

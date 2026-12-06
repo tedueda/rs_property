@@ -17,8 +17,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Pencil, Loader2, CheckCircle } from 'lucide-react'
 
 const DEMO_COMPANIES: Company[] = [
-  { id: '1', name: '林建設株式会社', created_at: '', updated_at: '' },
-  { id: '2', name: 'N・Yコーポレーション株式会社', created_at: '', updated_at: '' },
+  { id: '1', name: 'アールエス株式会社', created_at: '', updated_at: '' },
 ]
 const DEMO_PROPERTIES: Property[] = [
   { id: '1', company_id: '1', name: '林ビル本町', address: '', total_units: 20, created_at: '', updated_at: '' },

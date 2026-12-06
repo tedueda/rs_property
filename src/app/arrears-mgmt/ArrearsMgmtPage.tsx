@@ -16,12 +16,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Pencil, Loader2, AlertTriangle } from 'lucide-react'
 
 const DEMO_COMPANIES: Company[] = [
-  { id: '1', name: '林建設株式会社', created_at: '', updated_at: '' },
-  { id: '2', name: 'N・Yコーポレーション株式会社', created_at: '', updated_at: '' },
+  { id: '1', name: 'アールエス株式会社', created_at: '', updated_at: '' },
 ]
 const DEMO_TENANTS: Tenant[] = [
   { id: '2', company_id: '1', full_name: '佐藤次郎', created_at: '', updated_at: '' },
-  { id: '3', company_id: '2', full_name: '鈴木三郎', created_at: '', updated_at: '' },
 ]
 const DEMO_ROOMS: Room[] = [
   { id: '3', property_id: '1', room_number: '201', rent: 75000, common_fee: 5000, water_fee: 2000, parking_fee: 10000, other_fixed_fee: 1000, status: 'occupied', created_at: '', updated_at: '' },
@@ -30,7 +28,6 @@ const DEMO_ROOMS: Room[] = [
 const DEMO_ARREARS: ArrearsRecord[] = [
   { id: '1', company_id: '1', monthly_charge_id: '4', tenant_id: '2', room_id: '3', target_month: '2026-03', billed_total: 93000, paid_total: 50000, arrears_amount: 43000, status: 'outstanding', notes: '', created_at: '', updated_at: '' },
   { id: '2', company_id: '1', monthly_charge_id: '2', tenant_id: '2', room_id: '3', target_month: '2026-04', billed_total: 93000, paid_total: 80000, arrears_amount: 13000, status: 'partially_paid', notes: '一部入金あり', created_at: '', updated_at: '' },
-  { id: '3', company_id: '2', monthly_charge_id: '5', tenant_id: '3', room_id: '4', target_month: '2026-02', billed_total: 105500, paid_total: 0, arrears_amount: 105500, status: 'outstanding', notes: '連絡取れず', created_at: '', updated_at: '' },
 ]
 
 export function ArrearsMgmtPage() {

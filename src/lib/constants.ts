@@ -32,7 +32,7 @@ export const ARREARS_STATUSES = {
 } as const
 
 export const USER_ROLES = {
-  president: { label: '社長', description: 'グループ全体の閲覧権限' },
+  president: { label: '社長', description: '全データの閲覧権限' },
   accounting_manager: { label: '経理責任者', description: '全機能の編集権限' },
   payment_staff: { label: '入金担当', description: '請求・入金・未収管理の編集権限' },
   expense_staff: { label: '経費・給与担当', description: '経費・給与関連の権限' },

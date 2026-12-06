@@ -17,12 +17,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Pencil, Trash2, Loader2 } from 'lucide-react'
 
 const DEMO_COMPANIES: Company[] = [
-  { id: '1', name: '林建設株式会社', created_at: '', updated_at: '' },
-  { id: '2', name: 'N・Yコーポレーション株式会社', created_at: '', updated_at: '' },
-  { id: '3', name: '株式会社オーナーズ', created_at: '', updated_at: '' },
-  { id: '4', name: '株式会社照', created_at: '', updated_at: '' },
-  { id: '5', name: '株式会社A', created_at: '', updated_at: '' },
-  { id: '6', name: '株式会社B', created_at: '', updated_at: '' },
+  { id: '1', name: 'アールエス株式会社', created_at: '', updated_at: '' },
 ]
 
 const DEMO_CATEGORIES: ExpenseCategory[] = [
@@ -39,10 +34,7 @@ const DEMO_CATEGORIES: ExpenseCategory[] = [
 const DEMO_EXPENSES: ExpenseRecord[] = [
   { id: '1', company_id: '1', payment_date: '2025-04-05', vendor_name: 'アスクル株式会社', description: 'コピー用紙・トナー', amount: 32000, category_id: '1', payment_method: 'bank_transfer', status: 'paid', created_at: '', updated_at: '' },
   { id: '2', company_id: '1', payment_date: '2025-04-10', vendor_name: 'NTT西日本', description: '光回線月額', amount: 5500, category_id: '2', payment_method: 'direct_debit', status: 'paid', created_at: '', updated_at: '' },
-  { id: '3', company_id: '2', payment_date: '2025-04-15', vendor_name: '関西電力', description: '電気料金', amount: 45000, category_id: '3', payment_method: 'direct_debit', status: 'scheduled', created_at: '', updated_at: '' },
-  { id: '4', company_id: '3', payment_date: '2025-04-20', vendor_name: '大和修繕工業', description: '屋上防水工事', amount: 350000, category_id: '4', payment_method: 'bank_transfer', status: 'pending', created_at: '', updated_at: '' },
   { id: '5', company_id: '1', payment_date: '2025-04-01', vendor_name: '東京海上日動', description: '火災保険年払', amount: 120000, category_id: '5', payment_method: 'bank_transfer', status: 'paid', created_at: '', updated_at: '' },
-  { id: '6', company_id: '4', payment_date: '2025-04-25', vendor_name: '大阪市', description: '固定資産税 第1期', amount: 85000, category_id: '6', payment_method: 'bank_transfer', status: 'scheduled', created_at: '', updated_at: '' },
 ]
 
 interface ExpenseForm {

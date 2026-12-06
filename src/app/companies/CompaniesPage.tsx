@@ -14,12 +14,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '
 import { Pencil, Trash2, Loader2, AlertCircle } from 'lucide-react'
 
 const DEMO_COMPANIES: Company[] = [
-  { id: '1', name: '林建設株式会社', company_code: 'HAYASHI', address: '大阪府大阪市中央区1-1-1', phone: '06-1234-5678', notes: '不動産管理グループ', created_at: '', updated_at: '' },
-  { id: '2', name: 'N・Yコーポレーション株式会社', company_code: 'NYCORP', address: '大阪府大阪市北区2-2-2', phone: '06-2345-6789', notes: '不動産管理グループ', created_at: '', updated_at: '' },
-  { id: '3', name: '株式会社オーナーズ', company_code: 'OWNERS', address: '大阪府大阪市西区3-3-3', phone: '06-3456-7890', notes: '不動産管理グループ', created_at: '', updated_at: '' },
-  { id: '4', name: '株式会社照', company_code: 'TERU', address: '大阪府大阪市天王寺区4-4-4', phone: '06-4567-8901', notes: '不動産管理グループ', created_at: '', updated_at: '' },
-  { id: '5', name: '株式会社A', company_code: 'COMP_A', address: '', phone: '', notes: '仮名称', created_at: '', updated_at: '' },
-  { id: '6', name: '株式会社B', company_code: 'COMP_B', address: '', phone: '', notes: '仮名称', created_at: '', updated_at: '' },
+  { id: '1', name: 'アールエス株式会社', company_code: 'RS', address: '大阪府大阪市中央区1-1-1', phone: '06-1234-5678', notes: '', created_at: '', updated_at: '' },
 ]
 
 interface CompanyForm {

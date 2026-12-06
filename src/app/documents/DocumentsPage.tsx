@@ -17,12 +17,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Pencil, Trash2, Loader2, Eye, FileText } from 'lucide-react'
 
 const DEMO_COMPANIES: Company[] = [
-  { id: '1', name: '林建設株式会社', created_at: '', updated_at: '' },
-  { id: '2', name: 'N・Yコーポレーション株式会社', created_at: '', updated_at: '' },
-  { id: '3', name: '株式会社オーナーズ', created_at: '', updated_at: '' },
-  { id: '4', name: '株式会社照', created_at: '', updated_at: '' },
-  { id: '5', name: '株式会社A', created_at: '', updated_at: '' },
-  { id: '6', name: '株式会社B', created_at: '', updated_at: '' },
+  { id: '1', name: 'アールエス株式会社', created_at: '', updated_at: '' },
 ]
 
 const DEMO_CATEGORIES: DocumentCategory[] = [
@@ -39,14 +34,9 @@ const DEMO_CATEGORIES: DocumentCategory[] = [
 ]
 
 const DEMO_DOCUMENTS: Document[] = [
-  { id: '1', category_id: '1', title: '林建設 賃貸借契約書 101号室', company_id: '1', status: 'active', issue_date: '2024-04-01', contract_start_date: '2024-04-01', contract_end_date: '2026-03-31', renewal_date: '2026-02-01', notes: '2年契約', created_at: '2024-04-01', updated_at: '2024-04-01' },
-  { id: '2', category_id: '2', title: '林建設 借入契約書 三井住友銀行', company_id: '1', status: 'active', issue_date: '2023-01-15', contract_start_date: '2023-01-15', contract_end_date: '2028-01-14', renewal_date: '2027-11-15', notes: '5年ローン', created_at: '2023-01-15', updated_at: '2023-01-15' },
-  { id: '3', category_id: '3', title: 'NYコーポ 保証会社契約', company_id: '2', status: 'renewal_pending', issue_date: '2023-06-01', contract_start_date: '2023-06-01', contract_end_date: '2025-05-31', renewal_date: '2025-04-01', notes: '更新手続き中', created_at: '2023-06-01', updated_at: '2023-06-01' },
-  { id: '4', category_id: '1', title: 'オーナーズ 事務所賃貸契約', company_id: '3', status: 'active', issue_date: '2024-01-01', contract_start_date: '2024-01-01', contract_end_date: '2026-12-31', notes: '3年契約', created_at: '2024-01-01', updated_at: '2024-01-01' },
-  { id: '5', category_id: '8', title: '照 給与規程', company_id: '4', status: 'active', issue_date: '2024-04-01', notes: '最新版', created_at: '2024-04-01', updated_at: '2024-04-01' },
-  { id: '6', category_id: '5', title: '林建設 オフィス賃貸解約通知', company_id: '1', status: 'cancelled', issue_date: '2025-01-15', notes: '2025年3月末解約', created_at: '2025-01-15', updated_at: '2025-01-15' },
-  { id: '7', category_id: '6', title: 'NYコーポ 修繕工事請求書', company_id: '2', status: 'needs_review', issue_date: '2025-03-20', notes: '外壁塗装工事', created_at: '2025-03-20', updated_at: '2025-03-20' },
-  { id: '8', category_id: '3', title: 'オーナーズ 火災保険証券', company_id: '3', status: 'expired', issue_date: '2022-04-01', contract_start_date: '2022-04-01', contract_end_date: '2025-03-31', notes: '期限切れ - 要更新', created_at: '2022-04-01', updated_at: '2022-04-01' },
+  { id: '1', category_id: '1', title: 'RS 賃貸借契約書 101号室', company_id: '1', status: 'active', issue_date: '2024-04-01', contract_start_date: '2024-04-01', contract_end_date: '2026-03-31', renewal_date: '2026-02-01', notes: '2年契約', created_at: '2024-04-01', updated_at: '2024-04-01' },
+  { id: '2', category_id: '2', title: 'RS 借入契約書 三井住友銀行', company_id: '1', status: 'active', issue_date: '2023-01-15', contract_start_date: '2023-01-15', contract_end_date: '2028-01-14', renewal_date: '2027-11-15', notes: '5年ローン', created_at: '2023-01-15', updated_at: '2023-01-15' },
+  { id: '6', category_id: '5', title: 'RS オフィス賃貸解約通知', company_id: '1', status: 'cancelled', issue_date: '2025-01-15', notes: '2025年3月末解約', created_at: '2025-01-15', updated_at: '2025-01-15' },
 ]
 
 type DocumentStatusKey = Document['status']

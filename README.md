@@ -1,19 +1,14 @@
-# RS Property - Fund Management System
+# RS Property - Management System
 
-Real estate management group fund management web application for 6 companies.
+Property and fund management web application for RS Corporation (アールエス株式会社).
 
 ## Overview
 
-This application centralizes fund management for a real estate management group, replacing Excel and bank statement-based manual processes. It enables leadership and managers to view financial status anytime/anywhere and ensures consistency across staff changes.
+This application centralizes property and fund management for RS Corporation, replacing Excel and bank statement-based manual processes. It enables leadership and managers to view financial status anytime/anywhere and ensures consistency across staff changes.
 
-## Target Companies
+## Target Company
 
-- Hayashi Construction Co., Ltd.
-- N/Y Corporation Co., Ltd.
-- Owners Co., Ltd.
-- Teru Co., Ltd.
-- Company A (tentative)
-- Company B (tentative)
+- アールエス株式会社 (RS Corporation)
 
 ## Tech Stack
 

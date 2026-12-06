@@ -101,7 +101,7 @@ export function Sidebar() {
           {!sidebarCollapsed && (
             <Link to="/dashboard" className="flex items-center gap-2">
               <Building2 className="h-6 w-6 text-blue-600" />
-              <span className="font-bold text-sm">資金管理システム</span>
+              <span className="font-bold text-sm">RS Property 管理</span>
             </Link>
           )}
           <Button variant="ghost" size="icon" onClick={toggleSidebar} className="h-8 w-8">
@@ -148,7 +148,7 @@ export function Sidebar() {
         <div className="flex h-14 items-center justify-between border-b px-3">
           <Link to="/dashboard" className="flex items-center gap-2" onClick={() => setMobileMenuOpen(false)}>
             <Building2 className="h-6 w-6 text-blue-600" />
-            <span className="font-bold text-sm">資金管理システム</span>
+            <span className="font-bold text-sm">RS Property 管理</span>
           </Link>
           <Button variant="ghost" size="icon" onClick={() => setMobileMenuOpen(false)} className="h-8 w-8">
             <X className="h-4 w-4" />
