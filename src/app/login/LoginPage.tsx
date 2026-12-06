@@ -39,8 +39,8 @@ export function LoginPage() {
           <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-blue-600">
             <Building2 className="h-6 w-6 text-white" />
           </div>
-          <CardTitle className="text-2xl">資金管理システム</CardTitle>
-          <CardDescription>不動産管理グループ 資金管理アプリ</CardDescription>
+          <CardTitle className="text-2xl">RS Property 管理システム</CardTitle>
+          <CardDescription>アールエス株式会社 物件・資金管理アプリ</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">

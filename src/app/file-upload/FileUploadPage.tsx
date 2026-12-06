@@ -19,7 +19,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Loader2, Upload, FileText, Image, FileSpreadsheet, File, Eye } from 'lucide-react'
 
 const DEMO_FILES: UploadedFile[] = [
-  { id: '1', file_name: '通帳_林建設_202604.pdf', file_path: '/uploads/passbook_hayashi.pdf', file_size: 1250000, mime_type: 'application/pdf', status: 'confirmed', notes: '4月分通帳コピー', created_at: '2026-04-08T10:00:00Z', updated_at: '2026-04-08T10:00:00Z' },
+  { id: '1', file_name: '通帳_RS_202604.pdf', file_path: '/uploads/passbook_rs.pdf', file_size: 1250000, mime_type: 'application/pdf', status: 'confirmed', notes: '4月分通帳コピー', created_at: '2026-04-08T10:00:00Z', updated_at: '2026-04-08T10:00:00Z' },
   { id: '2', file_name: '領収書_修繕工事.jpg', file_path: '/uploads/receipt_repair.jpg', file_size: 890000, mime_type: 'image/jpeg', status: 'review_pending', notes: '外壁塗装', created_at: '2026-04-06T14:30:00Z', updated_at: '2026-04-06T14:30:00Z' },
   { id: '3', file_name: '入居契約書_佐藤.pdf', file_path: '/uploads/lease_sato.pdf', file_size: 2340000, mime_type: 'application/pdf', status: 'extracted', notes: '201号室', created_at: '2026-04-04T09:15:00Z', updated_at: '2026-04-04T09:15:00Z' },
   { id: '4', file_name: '家賃一覧_202604.xlsx', file_path: '/uploads/rent_roll.xlsx', file_size: 456000, mime_type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', status: 'uploaded', notes: '', created_at: '2026-04-03T11:00:00Z', updated_at: '2026-04-03T11:00:00Z' },

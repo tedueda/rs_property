@@ -17,20 +17,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Pencil, Trash2, Loader2 } from 'lucide-react'
 
 const DEMO_COMPANIES: Company[] = [
-  { id: '1', name: '林建設株式会社', created_at: '', updated_at: '' },
-  { id: '2', name: 'N・Yコーポレーション株式会社', created_at: '', updated_at: '' },
-  { id: '3', name: '株式会社オーナーズ', created_at: '', updated_at: '' },
-  { id: '4', name: '株式会社照', created_at: '', updated_at: '' },
-  { id: '5', name: '株式会社A', created_at: '', updated_at: '' },
-  { id: '6', name: '株式会社B', created_at: '', updated_at: '' },
+  { id: '1', name: 'アールエス株式会社', created_at: '', updated_at: '' },
 ]
 
 const DEMO_EMPLOYEES: Employee[] = [
   { id: '1', company_id: '1', employee_name: '田中太郎', employee_code: 'EMP001', department: '管理部', position: '部長', phone: '090-1111-1111', email: 'tanaka@example.com', joined_date: '2020-04-01', status: 'active', notes: '', created_at: '', updated_at: '' },
   { id: '2', company_id: '1', employee_name: '鈴木花子', employee_code: 'EMP002', department: '経理部', position: '課長', phone: '090-2222-2222', email: 'suzuki@example.com', joined_date: '2021-04-01', status: 'active', notes: '', created_at: '', updated_at: '' },
-  { id: '3', company_id: '2', employee_name: '佐藤一郎', employee_code: 'EMP003', department: '営業部', position: '主任', phone: '090-3333-3333', email: 'sato@example.com', joined_date: '2019-10-01', status: 'active', notes: '', created_at: '', updated_at: '' },
-  { id: '4', company_id: '3', employee_name: '山田次郎', employee_code: 'EMP004', department: '管理部', position: '一般', phone: '090-4444-4444', email: 'yamada@example.com', joined_date: '2022-01-15', status: 'on_leave', notes: '育休中', created_at: '', updated_at: '' },
-  { id: '5', company_id: '4', employee_name: '高橋美咲', employee_code: 'EMP005', department: '総務部', position: '課長', phone: '090-5555-5555', email: 'takahashi@example.com', joined_date: '2018-04-01', status: 'active', notes: '', created_at: '', updated_at: '' },
 ]
 
 interface EmployeeForm {

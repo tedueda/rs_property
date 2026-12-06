@@ -13,7 +13,7 @@ interface DemoImportLog extends ImportLog {
 }
 
 const DEMO_IMPORT_LOGS: DemoImportLog[] = [
-  { id: '1', uploaded_file_id: '1', extraction_type: 'bank_statement', status: 'confirmed', confirmed_at: '2025-03-26T10:00:00Z', target_table: 'bank_transactions', notes: '3月分通帳取込完了', created_at: '2025-03-25T10:00:00Z', updated_at: '2025-03-26T10:00:00Z', file_name: '通帳_林建設_202503.pdf' },
+  { id: '1', uploaded_file_id: '1', extraction_type: 'bank_statement', status: 'confirmed', confirmed_at: '2025-03-26T10:00:00Z', target_table: 'bank_transactions', notes: '3月分通帳取込完了', created_at: '2025-03-25T10:00:00Z', updated_at: '2025-03-26T10:00:00Z', file_name: '通帳_RS_202503.pdf' },
   { id: '2', uploaded_file_id: '2', extraction_type: 'receipt_invoice', status: 'review_pending', notes: '確認待ち', created_at: '2025-03-20T14:30:00Z', updated_at: '2025-03-20T14:30:00Z', file_name: '領収書_修繕工事.jpg' },
   { id: '3', uploaded_file_id: '3', extraction_type: 'lease_contract', status: 'extracted', notes: '抽出完了・要確認', created_at: '2025-03-18T09:15:00Z', updated_at: '2025-03-18T12:00:00Z', file_name: '入居契約書_佐藤.pdf' },
   { id: '4', uploaded_file_id: '4', extraction_type: 'loan_contract', status: 'confirmed', confirmed_at: '2025-03-16T10:00:00Z', target_table: 'loan_repayments', notes: 'みずほ銀行借入登録済', created_at: '2025-03-15T16:45:00Z', updated_at: '2025-03-16T10:00:00Z', file_name: '借入契約書_みずほ.pdf' },

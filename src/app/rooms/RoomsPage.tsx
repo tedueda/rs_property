@@ -19,7 +19,6 @@ import { Pencil, Trash2, Loader2 } from 'lucide-react'
 const DEMO_PROPERTIES: Property[] = [
   { id: '1', company_id: '1', name: '林ビル本町', address: '大阪府', total_units: 20, created_at: '', updated_at: '' },
   { id: '2', company_id: '1', name: '林マンション難波', address: '大阪府', total_units: 30, created_at: '', updated_at: '' },
-  { id: '3', company_id: '2', name: 'NYコーポ梅田', address: '大阪府', total_units: 15, created_at: '', updated_at: '' },
 ]
 
 const DEMO_ROOMS: Room[] = [
@@ -27,7 +26,6 @@ const DEMO_ROOMS: Room[] = [
   { id: '2', property_id: '1', room_number: '102', rent: 70000, common_fee: 5000, water_fee: 2000, parking_fee: 0, other_fixed_fee: 0, status: 'vacant', created_at: '', updated_at: '' },
   { id: '3', property_id: '1', room_number: '201', rent: 75000, common_fee: 5000, water_fee: 2000, parking_fee: 10000, other_fixed_fee: 1000, status: 'occupied', created_at: '', updated_at: '' },
   { id: '4', property_id: '2', room_number: '101', rent: 80000, common_fee: 8000, water_fee: 2500, parking_fee: 15000, other_fixed_fee: 0, status: 'occupied', created_at: '', updated_at: '' },
-  { id: '5', property_id: '3', room_number: '301', rent: 55000, common_fee: 4000, water_fee: 2000, parking_fee: 0, other_fixed_fee: 0, status: 'maintenance', created_at: '', updated_at: '' },
 ]
 
 interface RoomForm {

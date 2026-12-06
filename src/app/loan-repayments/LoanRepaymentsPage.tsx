@@ -17,26 +17,17 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Pencil, Trash2, Loader2, AlertTriangle } from 'lucide-react'
 
 const DEMO_COMPANIES: Company[] = [
-  { id: '1', name: '林建設株式会社', created_at: '', updated_at: '' },
-  { id: '2', name: 'N・Yコーポレーション株式会社', created_at: '', updated_at: '' },
-  { id: '3', name: '株式会社オーナーズ', created_at: '', updated_at: '' },
-  { id: '4', name: '株式会社照', created_at: '', updated_at: '' },
+  { id: '1', name: 'アールエス株式会社', created_at: '', updated_at: '' },
 ]
 
 const DEMO_ACCOUNTS: BankAccount[] = [
-  { id: '1', company_id: '1', bank_name: '三井住友銀行', branch_name: '大阪中央支店', account_type: 'ordinary', account_number: '1234567', account_holder: '林建設', current_balance: 15800000, created_at: '', updated_at: '' },
-  { id: '2', company_id: '1', bank_name: 'りそな銀行', branch_name: '本町支店', account_type: 'ordinary', account_number: '2345678', account_holder: '林建設', current_balance: 8200000, created_at: '', updated_at: '' },
-  { id: '3', company_id: '2', bank_name: '三菱UFJ銀行', branch_name: '梅田支店', account_type: 'ordinary', account_number: '3456789', account_holder: 'NYコーポ', current_balance: 12500000, created_at: '', updated_at: '' },
-  { id: '4', company_id: '3', bank_name: '関西みらい銀行', branch_name: '天王寺支店', account_type: 'checking', account_number: '4567890', account_holder: 'オーナーズ', current_balance: 3200000, created_at: '', updated_at: '' },
-  { id: '5', company_id: '4', bank_name: '三井住友銀行', branch_name: '難波支店', account_type: 'ordinary', account_number: '5678901', account_holder: '株式会社照', current_balance: 6700000, created_at: '', updated_at: '' },
+  { id: '1', company_id: '1', bank_name: '三井住友銀行', branch_name: '大阪中央支店', account_type: 'ordinary', account_number: '1234567', account_holder: 'RS', current_balance: 15800000, created_at: '', updated_at: '' },
+  { id: '2', company_id: '1', bank_name: 'りそな銀行', branch_name: '本町支店', account_type: 'ordinary', account_number: '2345678', account_holder: 'RS', current_balance: 8200000, created_at: '', updated_at: '' },
 ]
 
 const DEMO_LOANS: LoanRepayment[] = [
   { id: '1', company_id: '1', bank_account_id: '1', lender_name: '三井住友銀行', monthly_repayment_amount: 500000, withdrawal_day: 27, next_withdrawal_date: '2025-04-27', status: 'scheduled', notes: '不動産投資ローン', created_at: '', updated_at: '' },
   { id: '2', company_id: '1', bank_account_id: '2', lender_name: 'りそな銀行', monthly_repayment_amount: 350000, withdrawal_day: 25, next_withdrawal_date: '2025-04-25', status: 'scheduled', notes: '事業資金', created_at: '', updated_at: '' },
-  { id: '3', company_id: '2', bank_account_id: '3', lender_name: '三菱UFJ銀行', monthly_repayment_amount: 800000, withdrawal_day: 10, next_withdrawal_date: '2025-05-10', status: 'completed', notes: '建設資金', created_at: '', updated_at: '' },
-  { id: '4', company_id: '3', bank_account_id: '4', lender_name: '日本政策金融公庫', monthly_repayment_amount: 200000, withdrawal_day: 15, next_withdrawal_date: '2025-04-15', status: 'scheduled', notes: '創業融資', created_at: '', updated_at: '' },
-  { id: '5', company_id: '4', bank_account_id: '5', lender_name: '三井住友銀行', monthly_repayment_amount: 450000, withdrawal_day: 27, next_withdrawal_date: '2025-04-27', status: 'scheduled', notes: '設備投資', created_at: '', updated_at: '' },
 ]
 
 interface LoanForm {

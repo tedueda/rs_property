@@ -35,7 +35,7 @@ const DEMO_CANDIDATES: DemoCandidate[] = [
     raw_text: '2026/04/15 振込 ヤマダタロウ 85,000円\n2026/04/15 振込 サトウハナコ 72,000円\n2026/04/16 振込 タナカイチロウ 93,000円',
     parsed_json: { transaction_date: '2026-04-15', payer_name: 'ヤマダタロウ', amount: 85000, description: '家賃入金' },
     notes: '4月分通帳', created_at: '2026-04-08T10:00:00Z', updated_at: '2026-04-08T10:00:00Z',
-    file_name: '通帳_林建設_202604.pdf', import_target: 'bank_statement', ocr_confidence: 0.92,
+    file_name: '通帳_RS_202604.pdf', import_target: 'bank_statement', ocr_confidence: 0.92,
     classification: { classification: 'rent_income', label: '家賃収入', confidence: 0.95, reason: '振込入金・家賃相当額' },
   },
   {
@@ -64,7 +64,7 @@ const DEMO_CANDIDATES: DemoCandidate[] = [
     raw_text: '2026/04/10 振込 ホショウカイシャエスティ 120,000円\n2026/04/12 引落 東京電力 45,000円\n2026/04/13 振込 ミズホギンコウ 2,300,000円',
     parsed_json: { transaction_date: '2026-04-10', payer_name: 'ホショウカイシャエスティ', amount: 120000, description: '保証会社入金' },
     notes: '', created_at: '2026-04-02T11:00:00Z', updated_at: '2026-04-02T11:00:00Z',
-    file_name: '通帳_NYコーポ_202604.pdf', import_target: 'bank_statement', ocr_confidence: 0.91,
+    file_name: '通帳_RS_202604_2.pdf', import_target: 'bank_statement', ocr_confidence: 0.91,
     classification: { classification: 'guarantee_company', label: '保証会社関連', confidence: 0.88, reason: '保証会社名称一致' },
   },
 ]

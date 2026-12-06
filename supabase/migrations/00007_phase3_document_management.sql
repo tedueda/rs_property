@@ -250,32 +250,6 @@ SELECT * FROM (VALUES
 WHERE NOT EXISTS (SELECT 1 FROM document_categories LIMIT 1);
 
 -- ============================================================
--- 13. Seed Data - Sample Documents (for demo)
--- ============================================================
-INSERT INTO documents (title, category_id, company_id, status, issue_date, contract_start_date, contract_end_date, renewal_date, notes)
-SELECT
-  v.title,
-  (SELECT id FROM document_categories WHERE category_name = v.cat_name LIMIT 1),
-  (SELECT id FROM companies WHERE name = v.company_name LIMIT 1),
-  v.status,
-  v.issue_date::DATE,
-  v.contract_start_date::DATE,
-  v.contract_end_date::DATE,
-  v.renewal_date::DATE,
-  v.notes
-FROM (VALUES
-  ('林建設 賃貸借契約書 101号室', '入居契約書', '林建設株式会社', 'active', '2024-04-01', '2024-04-01', '2026-03-31', '2026-02-01', '2年契約'),
-  ('林建設 借入契約書 三井住友銀行', '借入契約書', '林建設株式会社', 'active', '2023-01-15', '2023-01-15', '2028-01-14', '2027-11-15', '5年ローン'),
-  ('NYコーポ 保証会社契約', '保証会社契約書', 'N・Yコーポレーション株式会社', 'renewal_pending', '2023-06-01', '2023-06-01', '2025-05-31', '2025-04-01', '更新手続き中'),
-  ('オーナーズ 事務所賃貸契約', '入居契約書', '株式会社オーナーズ', 'active', '2024-01-01', '2024-01-01', '2026-12-31', NULL, '3年契約'),
-  ('照 給与規程', '給与資料', '株式会社照', 'active', '2024-04-01', NULL, NULL, NULL, '最新版'),
-  ('林建設 オフィス賃貸解約通知', '解約通知書', '林建設株式会社', 'cancelled', '2025-01-15', NULL, NULL, NULL, '2025年3月末解約'),
-  ('NYコーポ 修繕工事請求書', '請求書', 'N・Yコーポレーション株式会社', 'needs_review', '2025-03-20', NULL, NULL, NULL, '外壁塗装工事'),
-  ('オーナーズ 火災保険証券', '保証会社契約書', '株式会社オーナーズ', 'expired', '2022-04-01', '2022-04-01', '2025-03-31', NULL, '期限切れ - 要更新')
-) AS v(title, cat_name, company_name, status, issue_date, contract_start_date, contract_end_date, renewal_date, notes)
-WHERE NOT EXISTS (SELECT 1 FROM documents LIMIT 1);
-
--- ============================================================
 -- 14. Supabase Storage bucket for documents
 -- ============================================================
 INSERT INTO storage.buckets (id, name, public)

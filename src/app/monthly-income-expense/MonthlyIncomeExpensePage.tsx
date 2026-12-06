@@ -10,12 +10,7 @@ import { Loader2, TrendingUp, TrendingDown, Minus } from 'lucide-react'
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts'
 
 const DEMO_COMPANIES = [
-  { id: '1', name: '林建設株式会社' },
-  { id: '2', name: 'N・Yコーポレーション株式会社' },
-  { id: '3', name: '株式会社オーナーズ' },
-  { id: '4', name: '株式会社照' },
-  { id: '5', name: '株式会社A' },
-  { id: '6', name: '株式会社B' },
+  { id: '1', name: 'アールエス株式会社' },
 ]
 
 function generateDemoData(companyId: string, companyName: string): MonthlyIncomeExpense[] {

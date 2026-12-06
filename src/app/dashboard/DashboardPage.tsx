@@ -15,20 +15,13 @@ import {
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts'
 
 const DEMO_BANK_BALANCES: BankAccountBalance[] = [
-  { account_id: '1', company_name: '林建設株式会社', bank_name: '三井住友銀行', branch_name: '大阪中央支店', account_number_masked: '****4567', current_balance: 15800000 },
-  { account_id: '2', company_name: '林建設株式会社', bank_name: 'りそな銀行', branch_name: '本町支店', account_number_masked: '****5678', current_balance: 8200000 },
-  { account_id: '3', company_name: 'N・Yコーポレーション', bank_name: '三菱UFJ銀行', branch_name: '梅田支店', account_number_masked: '****6789', current_balance: 12500000 },
-  { account_id: '4', company_name: '株式会社オーナーズ', bank_name: '関西みらい銀行', branch_name: '天王寺支店', account_number_masked: '****7890', current_balance: 3200000 },
-  { account_id: '5', company_name: '株式会社照', bank_name: '三井住友銀行', branch_name: '難波支店', account_number_masked: '****8901', current_balance: 6700000 },
-  { account_id: '6', company_name: '株式会社A', bank_name: '池田泉州銀行', branch_name: '堲支店', account_number_masked: '****9012', current_balance: 2100000 },
+  { account_id: '1', company_name: 'アールエス株式会社', bank_name: '三井住友銀行', branch_name: '大阪中央支店', account_number_masked: '****4567', current_balance: 15800000 },
+  { account_id: '2', company_name: 'アールエス株式会社', bank_name: 'りそな銀行', branch_name: '本町支店', account_number_masked: '****5678', current_balance: 8200000 },
 ]
 
 const DEMO_REPAYMENT_SCHEDULE: RepaymentSchedule[] = [
-  { id: '1', company_name: '林建設株式会社', lender_name: '三井住友銀行', monthly_repayment_amount: 500000, withdrawal_day: 27, next_withdrawal_date: '2026-04-27', account_balance: 15800000, is_at_risk: false },
-  { id: '2', company_name: '林建設株式会社', lender_name: 'りそな銀行', monthly_repayment_amount: 350000, withdrawal_day: 25, next_withdrawal_date: '2026-04-25', account_balance: 8200000, is_at_risk: false },
-  { id: '3', company_name: 'N・Yコーポレーション', lender_name: '三菱UFJ銀行', monthly_repayment_amount: 800000, withdrawal_day: 10, next_withdrawal_date: '2026-05-10', account_balance: 12500000, is_at_risk: false },
-  { id: '4', company_name: '株式会社オーナーズ', lender_name: '日本政策金融公庫', monthly_repayment_amount: 200000, withdrawal_day: 15, next_withdrawal_date: '2026-04-15', account_balance: 3200000, is_at_risk: false },
-  { id: '5', company_name: '株式会社照', lender_name: '三井住友銀行', monthly_repayment_amount: 450000, withdrawal_day: 27, next_withdrawal_date: '2026-04-27', account_balance: 6700000, is_at_risk: false },
+  { id: '1', company_name: 'アールエス株式会社', lender_name: '三井住友銀行', monthly_repayment_amount: 500000, withdrawal_day: 27, next_withdrawal_date: '2026-04-27', account_balance: 15800000, is_at_risk: false },
+  { id: '2', company_name: 'アールエス株式会社', lender_name: 'りそな銀行', monthly_repayment_amount: 350000, withdrawal_day: 25, next_withdrawal_date: '2026-04-25', account_balance: 8200000, is_at_risk: false },
 ]
 
 const daysUntilDate = (dateStr: string) => Math.ceil((new Date(dateStr).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24))
@@ -37,13 +30,11 @@ interface ExpiringContract { id: string; title: string; company_name: string; co
 interface RecentUpload { id: string; file_name: string; created_at: string; status: string }
 
 const DEMO_EXPIRING_CONTRACTS: ExpiringContract[] = [
-  { id: '3', title: 'NYコーポ 保証会社契約', company_name: 'N・Yコーポレーション株式会社', contract_end_date: '2026-05-31', days_remaining: daysUntilDate('2026-05-31') },
-  { id: '1', title: '林建設 賃貸借契約書 101号室', company_name: '林建設株式会社', contract_end_date: '2026-08-31', days_remaining: daysUntilDate('2026-08-31') },
-  { id: '4', title: 'オーナーズ 事務所賃貸契約', company_name: '株式会社オーナーズ', contract_end_date: '2027-03-31', days_remaining: daysUntilDate('2027-03-31') },
+  { id: '1', title: 'RS 賃貸借契約書 101号室', company_name: 'アールエス株式会社', contract_end_date: '2026-08-31', days_remaining: daysUntilDate('2026-08-31') },
 ]
 
 const DEMO_RECENT_UPLOADS: RecentUpload[] = [
-  { id: '1', file_name: '通帳_林建設_202604.pdf', created_at: '2026-04-08', status: 'confirmed' },
+  { id: '1', file_name: '通帳_RS_202604.pdf', created_at: '2026-04-08', status: 'confirmed' },
   { id: '2', file_name: '領収書_修繕工事.jpg', created_at: '2026-04-06', status: 'review_pending' },
   { id: '3', file_name: '入居契約書_佐藤.pdf', created_at: '2026-04-04', status: 'extracted' },
 ]
@@ -217,7 +208,7 @@ export function DashboardPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight">{'ダッシュボード'}</h1>
-        <p className="text-muted-foreground mt-1">{'グループ全体の資金管理サマリー'}</p>
+        <p className="text-muted-foreground mt-1">{'資金管理サマリー'}</p>
       </div>
 
       {/* Section 1: File Import Area */}

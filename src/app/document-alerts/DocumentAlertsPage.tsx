@@ -26,11 +26,8 @@ function daysUntil(dateStr: string): number {
 }
 
 const DEMO_ALERTS: AlertDocument[] = [
-  { id: '8', title: 'オーナーズ 火災保険証券', company_name: '株式会社オーナーズ', category_name: '保証会社契約書', status: 'expired', contract_end_date: '2025-03-31', days_remaining: daysUntil('2025-03-31'), alert_type: 'expired' },
-  { id: '3', title: 'NYコーポ 保証会社契約', company_name: 'N・Yコーポレーション株式会社', category_name: '保証会社契約書', status: 'renewal_pending', contract_end_date: '2025-05-31', renewal_date: '2025-04-01', days_remaining: daysUntil('2025-05-31'), alert_type: 'renewal_due' },
-  { id: '1', title: '林建設 賃貸借契約書 101号室', company_name: '林建設株式会社', category_name: '入居契約書', status: 'active', contract_end_date: '2026-03-31', renewal_date: '2026-02-01', days_remaining: daysUntil('2026-03-31'), alert_type: 'expiring_soon' },
-  { id: '4', title: 'オーナーズ 事務所賃貸契約', company_name: '株式会社オーナーズ', category_name: '入居契約書', status: 'active', contract_end_date: '2026-12-31', days_remaining: daysUntil('2026-12-31'), alert_type: 'expiring_soon' },
-  { id: '2', title: '林建設 借入契約書 三井住友銀行', company_name: '林建設株式会社', category_name: '借入契約書', status: 'active', contract_end_date: '2028-01-14', renewal_date: '2027-11-15', days_remaining: daysUntil('2028-01-14'), alert_type: 'expiring_soon' },
+  { id: '1', title: 'RS 賃貸借契約書 101号室', company_name: 'アールエス株式会社', category_name: '入居契約書', status: 'active', contract_end_date: '2026-03-31', renewal_date: '2026-02-01', days_remaining: daysUntil('2026-03-31'), alert_type: 'expiring_soon' },
+  { id: '2', title: 'RS 借入契約書 三井住友銀行', company_name: 'アールエス株式会社', category_name: '借入契約書', status: 'active', contract_end_date: '2028-01-14', renewal_date: '2027-11-15', days_remaining: daysUntil('2028-01-14'), alert_type: 'expiring_soon' },
 ]
 
 export function DocumentAlertsPage() {
