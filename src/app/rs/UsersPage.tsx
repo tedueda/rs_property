@@ -74,7 +74,7 @@ export function UsersPage() {
       <PageHeader title="ユーザー設定" description="ログインできるユーザーと権限を管理します" />
       <Card><CardContent className="p-4">
         {loading ? <PageLoading /> : error ? <PageError message={error} /> : <DataTable rows={rows} columns={columns} rowKey={(u) => u.id} initialSort={{ key: 'created', dir: 'asc' }} />}
-        <p className="mt-3 text-xs text-muted-foreground">新しいユーザーの追加は、システム管理者（Supabase の Authentication）で招待してください。</p>
+        <p className="mt-3 text-xs text-muted-foreground">新しいユーザーは Supabase の Authentication から招待してください。招待されたユーザーは「閲覧専用」で登録されるので、ここで権限を変更してください。</p>
       </CardContent></Card>
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
