@@ -186,9 +186,9 @@ $$;
 -- ============================================================
 -- 11. Insert initial companies
 -- ============================================================
-INSERT INTO companies (name, company_code, notes)
-SELECT v.name, v.company_code, v.notes
+INSERT INTO companies (id, name, company_code, notes)
+SELECT v.id::uuid, v.name, v.company_code, v.notes
 FROM (VALUES
-  ('アールエス株式会社', 'RS', NULL)
-) AS v(name, company_code, notes)
+  ('00000000-0000-0000-0000-000000000001', 'アールエス株式会社', 'RS', NULL)
+) AS v(id, name, company_code, notes)
 WHERE NOT EXISTS (SELECT 1 FROM companies c WHERE c.company_code = v.company_code OR c.name = v.name);
