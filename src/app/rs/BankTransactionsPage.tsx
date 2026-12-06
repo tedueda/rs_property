@@ -13,7 +13,7 @@ import { StatCard } from '@/components/shared/StatCard'
 import { StatusBadge } from '@/components/shared/StatusBadge'
 import { FormError, PageError, PageLoading } from '@/components/shared/PageState'
 import { selectAll, softDelete, useCanWrite } from '@/lib/rs/data'
-import { currentMonth, dateJa, includesText, monthJa, nullableText, toNumber, yen } from '@/lib/rs/format'
+import { currentMonth, dateJa, includesText, monthEnd, monthJa, nullableText, toNumber, yen } from '@/lib/rs/format'
 import { MATCH_STATUS_LABELS, type RsBankAccount, type RsBankTransaction } from '@/lib/rs/types'
 import { supabase, isDemoMode } from '@/lib/supabase/client'
 import { BankImportDialog } from './BankImportDialog'
@@ -41,7 +41,7 @@ export function BankTransactionsPage() {
     setLoading(true)
     try {
       setAccounts(await selectAll<RsBankAccount>('bank_accounts', 'bank_name'))
-      let q = supabase.from('bank_transactions').select('*').is('deleted_at', null).gte('transaction_date', `${month}-01`).lte('transaction_date', `${month}-31`)
+      let q = supabase.from('bank_transactions').select('*').is('deleted_at', null).gte('transaction_date', `${month}-01`).lte('transaction_date', monthEnd(month))
       if (accountId) q = q.eq('bank_account_id', accountId)
       const { data, error: err } = await q.order('transaction_date')
       if (err) throw new Error(err.message)

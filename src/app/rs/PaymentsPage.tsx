@@ -11,7 +11,7 @@ import { NativeSelect } from '@/components/shared/Field'
 import { StatCard } from '@/components/shared/StatCard'
 import { PageError, PageLoading } from '@/components/shared/PageState'
 import { selectAll, useCanWrite, useMaster } from '@/lib/rs/data'
-import { currentMonth, dateJa, includesText, monthJa, yen } from '@/lib/rs/format'
+import { currentMonth, dateJa, includesText, monthEnd, monthJa, yen } from '@/lib/rs/format'
 import { applyPayment, cancelPayment, chargeBalance } from '@/lib/rs/payments'
 import { suggestCharges } from '@/lib/rs/bankImport'
 import type { RsBankAccount, RsBankTransaction, RsCharge, RsPayment } from '@/lib/rs/types'
@@ -47,7 +47,7 @@ export function PaymentsPage() {
         selectAll<RsBankAccount>('bank_accounts', 'bank_name'),
         supabase.from('bank_transactions').select('*').is('deleted_at', null).eq('transaction_type', 'deposit').eq('match_status', 'unmatched').order('transaction_date'),
         supabase.from('monthly_charges').select('*').is('deleted_at', null).neq('status', 'paid').order('charge_month'),
-        supabase.from('payment_records').select('*').gte('payment_date', `${month}-01`).lte('payment_date', `${month}-31`).order('payment_date', { ascending: false }),
+        supabase.from('payment_records').select('*').gte('payment_date', `${month}-01`).lte('payment_date', monthEnd(month)).order('payment_date', { ascending: false }),
       ])
       for (const r of [tx, oc, pay]) if (r.error) throw new Error(r.error.message)
       const payRows = (pay.data || []) as RsPayment[]

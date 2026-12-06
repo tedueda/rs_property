@@ -29,6 +29,11 @@ export function shiftMonth(month: string, offset: number): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
 }
 
+export function monthEnd(month: string): string {
+  const [y, m] = month.split('-').map(Number)
+  return `${month}-${String(new Date(y, m, 0).getDate()).padStart(2, '0')}`
+}
+
 export function toNumber(value: string | number | null | undefined): number {
   if (value === null || value === undefined || value === '') return 0
   if (typeof value === 'number') return value
@@ -54,8 +59,14 @@ export function includesText(haystack: Array<string | null | undefined>, query: 
   return haystack.some((h) => (h || '').toLowerCase().replace(/[\s\u3000]+/g, '').includes(q))
 }
 
+function csvCell(c: string | number | null | undefined): string {
+  if (typeof c === 'number') return String(c)
+  const s = String(c ?? '')
+  return /^[=+\-@\t\r]/.test(s) ? `'${s}` : s
+}
+
 export function downloadCsv(filename: string, rows: Array<Array<string | number | null | undefined>>) {
-  const body = rows.map((r) => r.map((c) => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n')
+  const body = rows.map((r) => r.map((c) => `"${csvCell(c).replace(/"/g, '""')}"`).join(',')).join('\r\n')
   const blob = new Blob(['\uFEFF' + body], { type: 'text/csv;charset=utf-8' })
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
