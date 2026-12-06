@@ -11,7 +11,7 @@ function fallbackUser(authUser: AuthUser): User {
     id: authUser.id,
     email: authUser.email || '',
     full_name: authUser.email || '',
-    role: 'staff',
+    role: 'viewer',
     company_id: '',
     created_at: '',
     updated_at: '',

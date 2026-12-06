@@ -5,6 +5,6 @@ ON CONFLICT (id) DO UPDATE SET address = EXCLUDED.address, phone = EXCLUDED.phon
 WHERE companies.address IS NULL AND companies.phone IS NULL;
 
 -- Note: To create initial admin user:
--- 1. Sign up via Supabase Auth
--- 2. Then INSERT INTO users (id, email, full_name, role, company_id)
---    VALUES ('<auth_user_id>', 'admin@rs-corp.co.jp', '管理者', 'super_admin', '00000000-0000-0000-0000-000000000001');
+-- 1. Create the user in Supabase Auth (a 'viewer' row in users is created automatically)
+-- 2. Then UPDATE users SET full_name = '管理者', role = 'super_admin',
+--    company_id = '00000000-0000-0000-0000-000000000001' WHERE id = '<auth_user_id>';
