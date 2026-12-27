@@ -417,6 +417,7 @@ export async function runAiOcr({
 }
 
 export function canAutoCommit(result: AiOcrResult, bankAccountId: string): boolean {
+  if (result.confidence !== 'high') return false
   if (result.detected_type === 'document_only') return true
   if (result.detected_type === 'tenant_contract') {
     const active = result.tenant_entries.filter((e) => e.selected)

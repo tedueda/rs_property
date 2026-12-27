@@ -447,8 +447,13 @@ export function AiOcrPage() {
                   onChange={(e) => setAutoWrite(e.target.checked)}
                   className="h-4 w-4 rounded border-gray-300"
                 />
-                <span>読み取り後に確認せずそのままDBへ自動登録する</span>
+                <span>読み取り後に確認せずそのままDBへ自動登録する（精度「高」のみ）</span>
               </label>
+              {autoWrite && (
+                <p className="text-xs text-amber-700">
+                  ※ 外部発行の請求書・契約書は金額や日付の誤読・改ざん防止のため、通常は確認画面でのチェックを推奨します。
+                </p>
+              )}
             </div>
           </div>
 
