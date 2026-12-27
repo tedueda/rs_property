@@ -17,6 +17,7 @@ import { BankTransactionsPage } from '@/app/rs/BankTransactionsPage'
 import { ExpensesPage } from '@/app/rs/ExpensesPage'
 import { DocumentCategoriesPage } from '@/app/rs/DocumentCategoriesPage'
 import { DocumentsPage } from '@/app/rs/DocumentsPage'
+import { AiOcrPage } from '@/app/rs/AiOcrPage'
 import { ReportsPage } from '@/app/rs/ReportsPage'
 import { UsersPage } from '@/app/rs/UsersPage'
 import { NotFoundPage } from '@/app/NotFoundPage'
@@ -52,6 +53,7 @@ export default function App() {
           <Route path="expenses" element={<ExpensesPage />} />
           <Route path="document-categories" element={<DocumentCategoriesPage />} />
           <Route path="documents" element={<DocumentsPage />} />
+          <Route path="ai-ocr" element={<AiOcrPage />} />
           <Route path="reports" element={<ReportsPage />} />
           <Route path="settings/users" element={<UsersPage />} />
           {Object.entries(LEGACY_REDIRECTS).map(([from, to]) => <Route key={from} path={from} element={<Navigate to={to} replace />} />)}

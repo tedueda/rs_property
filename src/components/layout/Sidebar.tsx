@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils'
 import { useAppStore } from '@/store/app'
 import {
   Building2, DoorOpen, Users, Banknote, CreditCard, AlertTriangle, Settings, Menu, X,
-  FolderOpen, Receipt, Landmark, ArrowLeftRight, FileText, TrendingUp
+  FolderOpen, Receipt, Landmark, ArrowLeftRight, FileText, TrendingUp, ScanLine
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
@@ -13,6 +13,11 @@ interface NavSection {
 }
 
 const navSections: NavSection[] = [
+  {
+    items: [
+      { path: '/ai-ocr', label: 'AI画像取込（OCR）', icon: ScanLine },
+    ],
+  },
   {
     title: 'マスタ管理',
     items: [
