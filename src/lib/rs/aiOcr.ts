@@ -319,7 +319,7 @@ function normalizeOcrResponse(
         property_name: property_name || (matched_property_id ? master.propertyById.get(matched_property_id)?.name ?? '' : ''),
         matched_room_id,
         room_number: room_number || (matched_room_id ? master.roomById.get(matched_room_id)?.room_number ?? '' : ''),
-        expense_date: isoDateOrEmpty(item.expense_date) || new Date().toISOString().slice(0, 10),
+        expense_date: isoDateOrEmpty(item.expense_date),
         category,
         vendor_name: str(item.vendor_name),
         description: str(item.description),
