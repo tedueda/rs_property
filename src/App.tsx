@@ -3,31 +3,29 @@ import { MainLayout } from '@/components/layout/MainLayout'
 import { LoginPage } from '@/app/login/LoginPage'
 import { ResetPasswordPage } from '@/app/login/ResetPasswordPage'
 import { UpdatePasswordPage } from '@/app/login/UpdatePasswordPage'
-import { DashboardPage } from '@/app/dashboard/DashboardPage'
-import { CompaniesPage } from '@/app/companies/CompaniesPage'
-import { PropertiesMgmtPage } from '@/app/properties-mgmt/PropertiesMgmtPage'
-import { RoomsPage } from '@/app/rooms/RoomsPage'
-import { TenantsMgmtPage } from '@/app/tenants-mgmt/TenantsMgmtPage'
-import { ChargesPage } from '@/app/charges/ChargesPage'
-import { PaymentsPage } from '@/app/payments/PaymentsPage'
-import { ArrearsMgmtPage } from '@/app/arrears-mgmt/ArrearsMgmtPage'
-import { EmployeesPage } from '@/app/employees/EmployeesPage'
-import { ExpenseCategoriesPage } from '@/app/expense-categories/ExpenseCategoriesPage'
-import { ExpensesPage } from '@/app/expenses/ExpensesPage'
-import { PayrollPage } from '@/app/payroll/PayrollPage'
-import { BankAccountsPage } from '@/app/bank-accounts/BankAccountsPage'
-import { BankTransactionsPage } from '@/app/bank-transactions/BankTransactionsPage'
-import { LoanRepaymentsPage } from '@/app/loan-repayments/LoanRepaymentsPage'
-import { FundTransfersPage } from '@/app/fund-transfers/FundTransfersPage'
-import { DocumentCategoriesPage } from '@/app/document-categories/DocumentCategoriesPage'
-import { DocumentsPage } from '@/app/documents/DocumentsPage'
-import { DocumentDetailPage } from '@/app/documents/DocumentDetailPage'
-import { DocumentAlertsPage } from '@/app/document-alerts/DocumentAlertsPage'
-import { MonthlyIncomeExpensePage } from '@/app/monthly-income-expense/MonthlyIncomeExpensePage'
-import { UsersSettingsPage } from '@/app/settings/UsersSettingsPage'
-import { PropertyLedgerPage } from '@/app/property-ledger/PropertyLedgerPage'
+import { PropertiesPage } from '@/app/rs/PropertiesPage'
+import { PropertyDetailPage } from '@/app/rs/PropertyDetailPage'
+import { RoomsPage } from '@/app/rs/RoomsPage'
+import { RoomDetailPage } from '@/app/rs/RoomDetailPage'
+import { TenantsPage } from '@/app/rs/TenantsPage'
+import { TenantDetailPage } from '@/app/rs/TenantDetailPage'
+import { ChargesPage } from '@/app/rs/ChargesPage'
+import { PaymentsPage } from '@/app/rs/PaymentsPage'
+import { ArrearsPage } from '@/app/rs/ArrearsPage'
+import { BankAccountsPage } from '@/app/rs/BankAccountsPage'
+import { BankTransactionsPage } from '@/app/rs/BankTransactionsPage'
+import { ExpensesPage } from '@/app/rs/ExpensesPage'
+import { DocumentCategoriesPage } from '@/app/rs/DocumentCategoriesPage'
+import { DocumentsPage } from '@/app/rs/DocumentsPage'
+import { ReportsPage } from '@/app/rs/ReportsPage'
+import { UsersPage } from '@/app/rs/UsersPage'
 import { NotFoundPage } from '@/app/NotFoundPage'
 import { useAuthInitializer } from '@/hooks/useAuth'
+
+const LEGACY_REDIRECTS: Record<string, string> = {
+  dashboard: '/properties', 'properties-mgmt': '/properties', 'property-ledger': '/properties', 'tenants-mgmt': '/tenants',
+  'arrears-mgmt': '/arrears', 'monthly-income-expense': '/reports', 'document-alerts': '/documents',
+}
 
 export default function App() {
   useAuthInitializer()
@@ -39,35 +37,26 @@ export default function App() {
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/update-password" element={<UpdatePasswordPage />} />
         <Route path="/" element={<MainLayout />}>
-          <Route index element={<Navigate to="/dashboard" replace />} />
-          <Route path="dashboard" element={<DashboardPage />} />
-          <Route path="companies" element={<CompaniesPage />} />
-          <Route path="properties-mgmt" element={<PropertiesMgmtPage />} />
-          <Route path="property-ledger" element={<PropertyLedgerPage />} />
+          <Route index element={<Navigate to="/properties" replace />} />
+          <Route path="properties" element={<PropertiesPage />} />
+          <Route path="properties/:id" element={<PropertyDetailPage />} />
           <Route path="rooms" element={<RoomsPage />} />
-          <Route path="tenants-mgmt" element={<TenantsMgmtPage />} />
+          <Route path="rooms/:id" element={<RoomDetailPage />} />
+          <Route path="tenants" element={<TenantsPage />} />
+          <Route path="tenants/:id" element={<TenantDetailPage />} />
           <Route path="charges" element={<ChargesPage />} />
           <Route path="payments" element={<PaymentsPage />} />
-          <Route path="arrears-mgmt" element={<ArrearsMgmtPage />} />
-          <Route path="employees" element={<EmployeesPage />} />
-          <Route path="expense-categories" element={<ExpenseCategoriesPage />} />
-          <Route path="expenses" element={<ExpensesPage />} />
-          <Route path="payroll" element={<PayrollPage />} />
+          <Route path="arrears" element={<ArrearsPage />} />
           <Route path="bank-accounts" element={<BankAccountsPage />} />
           <Route path="bank-transactions" element={<BankTransactionsPage />} />
-          <Route path="loan-repayments" element={<LoanRepaymentsPage />} />
-          <Route path="fund-transfers" element={<FundTransfersPage />} />
+          <Route path="expenses" element={<ExpensesPage />} />
           <Route path="document-categories" element={<DocumentCategoriesPage />} />
           <Route path="documents" element={<DocumentsPage />} />
-          <Route path="documents/:id" element={<DocumentDetailPage />} />
-          <Route path="document-alerts" element={<DocumentAlertsPage />} />
-          <Route path="file-upload" element={<Navigate to="/property-ledger" replace />} />
-          <Route path="import-review" element={<Navigate to="/property-ledger" replace />} />
-          <Route path="import-history" element={<Navigate to="/property-ledger" replace />} />
-          <Route path="monthly-income-expense" element={<MonthlyIncomeExpensePage />} />
-          <Route path="settings/users" element={<UsersSettingsPage />} />
+          <Route path="reports" element={<ReportsPage />} />
+          <Route path="settings/users" element={<UsersPage />} />
+          {Object.entries(LEGACY_REDIRECTS).map(([from, to]) => <Route key={from} path={from} element={<Navigate to={to} replace />} />)}
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
-        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   )
