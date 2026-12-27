@@ -10,6 +10,7 @@ import {
   type RsDocumentCategory,
   type RsProperty,
   type RsRoom,
+  type RsTenant,
 } from './types'
 
 export type OcrDocumentType = 'tenant_contract' | 'expense' | 'bank_statement' | 'document_only'
@@ -469,9 +470,10 @@ export async function commitOcrToDatabase({
   let primaryRoomId: string | null = null
   let primaryTenantId: string | null = null
 
-  // Local caches so multiple rows in one scan share newly created properties/rooms
+  // Local caches so multiple rows in one scan share newly created properties/rooms/tenants
   const localProps = [...master.properties]
   const localRooms = [...master.rooms]
+  const localTenants = [...master.tenants]
 
   const ensureProperty = async (matchedId: string | null, name: string, address: string): Promise<string> => {
     if (matchedId && matchedId !== '__new__') return matchedId
@@ -558,7 +560,7 @@ export async function commitOcrToDatabase({
 
       if (entry.full_name.trim()) {
         const existingTenant = roomId
-          ? master.tenants.find(
+          ? localTenants.find(
               (t) =>
                 t.room_id === roomId &&
                 t.status === 'active' &&
@@ -592,7 +594,8 @@ export async function commitOcrToDatabase({
         const dep = parseIntOrNull(entry.deposit)
         if (dep !== null || !existingTenant) tenantPayload.deposit = dep
 
-        const savedTenant = (await saveRow('tenants', existingTenant?.id ?? null, tenantPayload)) as { id: string }
+        const savedTenant = (await saveRow('tenants', existingTenant?.id ?? null, tenantPayload)) as RsTenant
+        if (!existingTenant) localTenants.push(savedTenant)
         if (!primaryTenantId) primaryTenantId = savedTenant.id
         tenantsUpserted++
       }
