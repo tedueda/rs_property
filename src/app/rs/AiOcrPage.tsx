@@ -142,7 +142,7 @@ export function AiOcrPage() {
     void selectAll<RsBankAccount>('bank_accounts', 'bank_name')
       .then((list) => {
         setAccounts(list)
-        setBankAccountId((cur) => cur || list[0]?.id || '')
+        setBankAccountId((cur) => cur || (list.length === 1 ? list[0].id : ''))
       })
       .catch(() => setAccounts([]))
   }, [])
@@ -262,7 +262,7 @@ export function AiOcrPage() {
         companyId,
         bankAccountId,
         saveOriginalDocument,
-        originalFile: files[0] ?? null,
+        originalFiles: files,
       })
       setCommitted(summary)
       await reloadMaster()
@@ -420,6 +420,7 @@ export function AiOcrPage() {
             {(hint === 'bank_statement' || hint === 'auto') && accounts.length > 0 && (
               <Field label="通帳取込時の対象口座">
                 <NativeSelect value={bankAccountId} onChange={setBankAccountId}>
+                  {accounts.length > 1 && <option value="">口座を選択してください</option>}
                   {accounts.map((a) => (
                     <option key={a.id} value={a.id}>
                       {a.bank_name} {a.branch_name} {a.account_number}
@@ -1004,6 +1005,7 @@ export function AiOcrPage() {
                       ) : (
                         <Field label="取り込み先の銀行口座" required>
                           <NativeSelect value={bankAccountId} onChange={setBankAccountId}>
+                            {accounts.length > 1 && <option value="">口座を選択してください</option>}
                             {accounts.map((a) => (
                               <option key={a.id} value={a.id}>
                                 {a.bank_name} {a.branch_name} {a.account_number}
