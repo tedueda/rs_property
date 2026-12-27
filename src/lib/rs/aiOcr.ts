@@ -567,12 +567,14 @@ export async function commitOcrToDatabase({
       }
 
       if (entry.full_name.trim()) {
+        const entryBirth = nullableText(entry.birth_date)
         const existingTenant = roomId
           ? localTenants.find(
               (t) =>
                 t.room_id === roomId &&
                 t.status === 'active' &&
-                normalizeName(t.full_name) === normalizeName(entry.full_name),
+                normalizeName(t.full_name) === normalizeName(entry.full_name) &&
+                !(t.birth_date && entryBirth && t.birth_date !== entryBirth),
             )
           : undefined
 
