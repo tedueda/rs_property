@@ -250,9 +250,13 @@ function normalizeOcrResponse(
   }
 
   const resolveRoomId = (idRaw: unknown, propId: string | null, roomNum: string): string | null => {
+    if (!propId) return null
     const id = str(idRaw)
-    if (id && master.roomById.has(id)) return id
-    if (propId && roomNum) {
+    if (id) {
+      const room = master.roomById.get(id)
+      if (room && room.property_id === propId) return id
+    }
+    if (roomNum) {
       const norm = normalizeName(roomNum)
       const hit = master.rooms.find((r) => r.property_id === propId && normalizeName(r.room_number) === norm)
       if (hit) return hit.id
@@ -497,7 +501,11 @@ export async function commitOcrToDatabase({
       const propId = await ensureProperty(entry.matched_property_id, entry.property_name, entry.property_address)
       if (!primaryPropertyId) primaryPropertyId = propId
 
-      let roomId: string | null = entry.matched_room_id && entry.matched_room_id !== '__new__' ? entry.matched_room_id : null
+      let roomId: string | null = null
+      if (entry.matched_room_id && entry.matched_room_id !== '__new__') {
+        const candidate = localRooms.find((r) => r.id === entry.matched_room_id)
+        if (candidate && candidate.property_id === propId) roomId = candidate.id
+      }
       const roomNum = entry.room_number.trim()
 
       if (!roomId && roomNum) {
@@ -605,7 +613,11 @@ export async function commitOcrToDatabase({
       if (!entry.expense_date) throw new Error('日付が未入力の行があります。日付を入力してください。')
       const propId = await ensureProperty(entry.matched_property_id, entry.property_name, '')
       if (!primaryPropertyId) primaryPropertyId = propId
-      const roomId = entry.matched_room_id && entry.matched_room_id !== '__new__' ? entry.matched_room_id : null
+      let roomId: string | null = null
+      if (entry.matched_room_id && entry.matched_room_id !== '__new__') {
+        const candidate = localRooms.find((r) => r.id === entry.matched_room_id)
+        if (candidate && candidate.property_id === propId) roomId = candidate.id
+      }
       if (roomId && !primaryRoomId) primaryRoomId = roomId
 
       await saveRow('property_expenses', null, {
