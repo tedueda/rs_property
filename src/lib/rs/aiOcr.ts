@@ -491,6 +491,12 @@ export async function commitOcrToDatabase({
   if (result.detected_type === 'tenant_contract') {
     const selected = result.tenant_entries.filter((e) => e.selected)
     if (selected.length === 0) throw new Error('登録する行を1件以上選択してください')
+    for (const entry of selected) {
+      const hasExistingProp = !!(entry.matched_property_id && entry.matched_property_id !== '__new__')
+      if (!hasExistingProp && !entry.property_name.trim()) {
+        throw new Error('物件が未選択かつ新規物件名が空欄の行があります。物件を指定してください。')
+      }
+    }
 
     let propsCreated = 0
     let roomsUpserted = 0
@@ -606,11 +612,20 @@ export async function commitOcrToDatabase({
     const selected = result.expense_entries.filter((e) => e.selected)
     if (selected.length === 0) throw new Error('登録する費用を1件以上選択してください')
 
+    // Validate all rows before inserting any so a later invalid row never leaves partial writes
+    for (const entry of selected) {
+      const amount = parseIntOrZero(entry.amount)
+      if (amount <= 0) throw new Error('金額が0円以下の行があります。すべての行の金額を入力してください。')
+      if (!entry.expense_date) throw new Error('日付が未入力の行があります。すべての行の日付を入力してください。')
+      const hasExistingProp = !!(entry.matched_property_id && entry.matched_property_id !== '__new__')
+      if (!hasExistingProp && !entry.property_name.trim()) {
+        throw new Error('物件が未選択の行があります。すべての行の物件を指定してください。')
+      }
+    }
+
     let count = 0
     for (const entry of selected) {
       const amount = parseIntOrZero(entry.amount)
-      if (amount <= 0) throw new Error('金額が0円以下の行があります。金額を入力してください。')
-      if (!entry.expense_date) throw new Error('日付が未入力の行があります。日付を入力してください。')
       const propId = await ensureProperty(entry.matched_property_id, entry.property_name, '')
       if (!primaryPropertyId) primaryPropertyId = propId
       let roomId: string | null = null
