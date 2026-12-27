@@ -232,7 +232,7 @@ export function AiOcrPage() {
               companyId,
               bankAccountId,
               saveOriginalDocument,
-              originalFile: files[0] ?? null,
+              originalFiles: files,
             })
             setCommitted(summary)
             await reloadMaster()

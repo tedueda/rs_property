@@ -446,14 +446,14 @@ export async function commitOcrToDatabase({
   companyId,
   bankAccountId,
   saveOriginalDocument,
-  originalFile,
+  originalFiles,
 }: {
   result: AiOcrResult
   master: Master
   companyId: string
   bankAccountId: string
   saveOriginalDocument: boolean
-  originalFile: File | null
+  originalFiles: File[]
 }): Promise<CommitResult> {
   const effectiveCompanyId = companyId || DEFAULT_COMPANY_ID
   const messages: string[] = []
@@ -723,30 +723,43 @@ export async function commitOcrToDatabase({
   }
 
   if (saveOriginalDocument || result.detected_type === 'document_only') {
-    let file_path: string | null = null
-    let file_name: string | null = null
-    if (originalFile) {
-      const ext = originalFile.name.includes('.') ? originalFile.name.slice(originalFile.name.lastIndexOf('.')) : ''
-      file_path = `${primaryPropertyId || 'common'}/${Date.now()}_${Math.random().toString(36).slice(2, 8)}${ext}`
-      const { error: upErr } = await supabase.storage.from('documents').upload(file_path, originalFile)
-      if (upErr) throw new Error(`原本ファイルの保存に失敗しました: ${upErr.message}`)
-      file_name = originalFile.name
+    const filesToSave: Array<File | null> = originalFiles.length > 0 ? originalFiles : [null]
+    const baseTitle = result.document_meta.title.trim()
+    for (let i = 0; i < filesToSave.length; i++) {
+      const f = filesToSave[i]
+      let file_path: string | null = null
+      let file_name: string | null = null
+      if (f) {
+        const ext = f.name.includes('.') ? f.name.slice(f.name.lastIndexOf('.')) : ''
+        file_path = `${primaryPropertyId || 'common'}/${Date.now()}_${i}_${Math.random().toString(36).slice(2, 8)}${ext}`
+        const { error: upErr } = await supabase.storage.from('documents').upload(file_path, f)
+        if (upErr) throw new Error(`原本ファイルの保存に失敗しました: ${upErr.message}`)
+        file_name = f.name
+      }
+      const title =
+        filesToSave.length > 1
+          ? `${baseTitle || f?.name || 'AI取込書類'} (${i + 1}/${filesToSave.length})`
+          : baseTitle || f?.name || 'AI取込書類'
+      await saveRow('documents', null, {
+        company_id: effectiveCompanyId,
+        title,
+        category_id: result.document_meta.matched_category_id || null,
+        property_id: primaryPropertyId,
+        room_id: primaryRoomId,
+        tenant_id: primaryTenantId,
+        issue_date: result.document_meta.issue_date || null,
+        contract_end_date: result.document_meta.contract_end_date || null,
+        notes: nullableText(result.document_meta.notes || result.summary),
+        status: 'active',
+        file_path,
+        file_name,
+      })
     }
-    await saveRow('documents', null, {
-      company_id: effectiveCompanyId,
-      title: result.document_meta.title.trim() || originalFile?.name || 'AI取込書類',
-      category_id: result.document_meta.matched_category_id || null,
-      property_id: primaryPropertyId,
-      room_id: primaryRoomId,
-      tenant_id: primaryTenantId,
-      issue_date: result.document_meta.issue_date || null,
-      contract_end_date: result.document_meta.contract_end_date || null,
-      notes: nullableText(result.document_meta.notes || result.summary),
-      status: 'active',
-      file_path,
-      file_name,
-    })
-    messages.push('原本ファイルを「書類管理」に保存しました')
+    messages.push(
+      filesToSave.length > 1
+        ? `原本ファイル ${filesToSave.length}件を「書類管理」に保存しました`
+        : '原本ファイルを「書類管理」に保存しました',
+    )
     addLink('書類管理を見る', '/documents')
   }
 
