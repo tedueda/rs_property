@@ -470,6 +470,9 @@ export async function commitOcrToDatabase({
   let primaryPropertyId: string | null = null
   let primaryRoomId: string | null = null
   let primaryTenantId: string | null = null
+  const affectedPropertyIds = new Set<string>()
+  const affectedRoomIds = new Set<string>()
+  const affectedTenantIds = new Set<string>()
 
   // Local caches so multiple rows in one scan share newly created properties/rooms/tenants
   const localProps = [...master.properties]
@@ -508,6 +511,7 @@ export async function commitOcrToDatabase({
 
     for (const entry of selected) {
       const propId = await ensureProperty(entry.matched_property_id, entry.property_name, entry.property_address)
+      affectedPropertyIds.add(propId)
       if (!primaryPropertyId) primaryPropertyId = propId
 
       let roomId: string | null = null
@@ -557,7 +561,10 @@ export async function commitOcrToDatabase({
         roomsUpserted++
       }
 
-      if (roomId && !primaryRoomId) primaryRoomId = roomId
+      if (roomId) {
+        affectedRoomIds.add(roomId)
+        if (!primaryRoomId) primaryRoomId = roomId
+      }
 
       if (entry.full_name.trim()) {
         const existingTenant = roomId
@@ -597,6 +604,7 @@ export async function commitOcrToDatabase({
 
         const savedTenant = (await saveRow('tenants', existingTenant?.id ?? null, tenantPayload)) as RsTenant
         if (!existingTenant) localTenants.push(savedTenant)
+        affectedTenantIds.add(savedTenant.id)
         if (!primaryTenantId) primaryTenantId = savedTenant.id
         tenantsUpserted++
       }
@@ -631,13 +639,17 @@ export async function commitOcrToDatabase({
     for (const entry of selected) {
       const amount = parseIntOrZero(entry.amount)
       const propId = await ensureProperty(entry.matched_property_id, entry.property_name, '')
+      affectedPropertyIds.add(propId)
       if (!primaryPropertyId) primaryPropertyId = propId
       let roomId: string | null = null
       if (entry.matched_room_id && entry.matched_room_id !== '__new__') {
         const candidate = localRooms.find((r) => r.id === entry.matched_room_id)
         if (candidate && candidate.property_id === propId) roomId = candidate.id
       }
-      if (roomId && !primaryRoomId) primaryRoomId = roomId
+      if (roomId) {
+        affectedRoomIds.add(roomId)
+        if (!primaryRoomId) primaryRoomId = roomId
+      }
 
       await saveRow('property_expenses', null, {
         company_id: effectiveCompanyId,
@@ -724,6 +736,9 @@ export async function commitOcrToDatabase({
   }
 
   if (saveOriginalDocument || result.detected_type === 'document_only') {
+    const docPropertyId = affectedPropertyIds.size === 1 ? primaryPropertyId : null
+    const docRoomId = docPropertyId && affectedRoomIds.size === 1 ? primaryRoomId : null
+    const docTenantId = docPropertyId && affectedTenantIds.size === 1 ? primaryTenantId : null
     const filesToSave: Array<File | null> = originalFiles.length > 0 ? originalFiles : [null]
     const baseTitle = result.document_meta.title.trim()
     for (let i = 0; i < filesToSave.length; i++) {
@@ -732,7 +747,7 @@ export async function commitOcrToDatabase({
       let file_name: string | null = null
       if (f) {
         const ext = f.name.includes('.') ? f.name.slice(f.name.lastIndexOf('.')) : ''
-        file_path = `${primaryPropertyId || 'common'}/${Date.now()}_${i}_${Math.random().toString(36).slice(2, 8)}${ext}`
+        file_path = `${docPropertyId || 'common'}/${Date.now()}_${i}_${Math.random().toString(36).slice(2, 8)}${ext}`
         const { error: upErr } = await supabase.storage.from('documents').upload(file_path, f)
         if (upErr) throw new Error(`原本ファイルの保存に失敗しました: ${upErr.message}`)
         file_name = f.name
@@ -745,9 +760,9 @@ export async function commitOcrToDatabase({
         company_id: effectiveCompanyId,
         title,
         category_id: result.document_meta.matched_category_id || null,
-        property_id: primaryPropertyId,
-        room_id: primaryRoomId,
-        tenant_id: primaryTenantId,
+        property_id: docPropertyId,
+        room_id: docRoomId,
+        tenant_id: docTenantId,
         issue_date: result.document_meta.issue_date || null,
         contract_end_date: result.document_meta.contract_end_date || null,
         notes: nullableText(result.document_meta.notes || result.summary),
