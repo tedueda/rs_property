@@ -406,11 +406,59 @@ async function invokeAiOcrSingle({
 function mergeOcrResults(
   results: AiOcrResult[],
   hint: OcrDocumentTypeHint,
+  master: Master,
   fallbackTitle: string,
 ): AiOcrResult {
-  const tenant_entries = results.flatMap((r) => r.tenant_entries)
-  const expense_entries = results.flatMap((r) => r.expense_entries)
+  let lastTenantProp: { id: string | null; name: string; address: string } | null = null
+  const tenant_entries = results.flatMap((r) => r.tenant_entries).map((entry) => {
+    if (entry.matched_property_id || entry.property_name.trim()) {
+      lastTenantProp = {
+        id: entry.matched_property_id,
+        name: entry.property_name,
+        address: entry.property_address,
+      }
+      return entry
+    }
+    if (!lastTenantProp) return entry
+    let matched_room_id = entry.matched_room_id
+    if (!matched_room_id && lastTenantProp.id && entry.room_number.trim()) {
+      const norm = normalizeName(entry.room_number)
+      const hit = master.rooms.find(
+        (r) => r.property_id === lastTenantProp!.id && normalizeName(r.room_number) === norm,
+      )
+      if (hit) matched_room_id = hit.id
+    }
+    return {
+      ...entry,
+      matched_property_id: lastTenantProp.id,
+      property_name: lastTenantProp.name,
+      property_address: entry.property_address || lastTenantProp.address,
+      matched_room_id,
+    }
+  })
+
+  let lastExpenseProp: { id: string | null; name: string } | null = null
+  const expense_entries = results.flatMap((r) => r.expense_entries).map((entry) => {
+    if (entry.matched_property_id || entry.property_name.trim()) {
+      lastExpenseProp = { id: entry.matched_property_id, name: entry.property_name }
+      return entry
+    }
+    if (!lastExpenseProp) return entry
+    return {
+      ...entry,
+      matched_property_id: lastExpenseProp.id,
+      property_name: lastExpenseProp.name,
+    }
+  })
+
   const bank_entries = results.flatMap((r) => r.bank_entries)
+
+  const populatedTypes = [
+    tenant_entries.length > 0,
+    expense_entries.length > 0,
+    bank_entries.length > 0,
+  ].filter(Boolean).length
+  const hasMixedTypes = populatedTypes > 1
 
   let detected_type: OcrDocumentType
   if (hint !== 'auto') {
@@ -430,16 +478,22 @@ function mergeOcrResults(
   }
 
   const rank: Record<AiOcrResult['confidence'], number> = { low: 0, medium: 1, high: 2 }
-  const confidence = results.reduce<AiOcrResult['confidence']>(
+  let confidence = results.reduce<AiOcrResult['confidence']>(
     (acc, cur) => (rank[cur.confidence] < rank[acc] ? cur.confidence : acc),
     'high',
   )
+  if (hasMixedTypes && confidence === 'high') {
+    confidence = 'medium'
+  }
 
   const summaries = Array.from(new Set(results.map((r) => r.summary.trim()).filter(Boolean)))
-  const summary =
+  const baseSummary =
     summaries.length > 0
       ? `全${results.length}ページを読み取りました（${summaries.slice(0, 3).join(' / ')}${summaries.length > 3 ? ' ほか' : ''}）`
       : `全${results.length}ページを読み取りました`
+  const summary = hasMixedTypes
+    ? `${baseSummary} ※複数種類の書類が混在しているため、確認画面で種類ごとに内容を確認してください。`
+    : baseSummary
 
   const notesList = Array.from(new Set(results.map((r) => (r.document_meta.notes ?? '').trim()).filter(Boolean)))
   const document_meta: OcrDocumentMeta = {
@@ -525,7 +579,7 @@ export async function runAiOcr({
     }
   }
 
-  return mergeOcrResults(pageResults, hint, fallbackTitle)
+  return mergeOcrResults(pageResults, hint, master, fallbackTitle)
 }
 
 export function canAutoCommit(result: AiOcrResult, bankAccountId: string): boolean {
