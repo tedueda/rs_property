@@ -192,7 +192,7 @@ async function pdfFileToDataUrls(file: File, maxPages: number, maxDimension = 18
   return urls
 }
 
-export async function filesToOcrImages(files: File[], maxImages = 8): Promise<string[]> {
+export async function filesToOcrImages(files: File[], maxImages = 20): Promise<string[]> {
   const result: string[] = []
   for (const file of files) {
     if (result.length >= maxImages) break
@@ -354,36 +354,23 @@ function normalizeOcrResponse(
   }
 }
 
-export async function runAiOcr({
+async function invokeAiOcrSingle({
   images,
   hint,
+  existing_properties,
+  existing_categories,
   master,
   categories,
   fallbackTitle,
 }: {
   images: string[]
   hint: OcrDocumentTypeHint
+  existing_properties: Array<{ id: string; name: string; rooms: Array<{ id: string; room_number: string }> }>
+  existing_categories: Array<{ id: string; category_name: string }>
   master: Master
   categories: RsDocumentCategory[]
   fallbackTitle: string
 }): Promise<AiOcrResult> {
-  if (isDemoMode) {
-    throw new Error('デモモードでは AI 画像読み取りを利用できません。本番環境でログインして実行してください。')
-  }
-
-  const existing_properties = master.properties.map((p) => ({
-    id: p.id,
-    name: p.name,
-    rooms: master.rooms
-      .filter((r) => r.property_id === p.id)
-      .map((r) => ({ id: r.id, room_number: r.room_number })),
-  }))
-
-  const existing_categories = categories.map((c) => ({
-    id: c.id,
-    category_name: c.category_name,
-  }))
-
   const { data, error } = await supabase.functions.invoke('ai-ocr', {
     body: {
       images,
@@ -414,6 +401,131 @@ export async function runAiOcr({
   }
 
   return normalizeOcrResponse(payload.result, master, categories, fallbackTitle)
+}
+
+function mergeOcrResults(
+  results: AiOcrResult[],
+  hint: OcrDocumentTypeHint,
+  fallbackTitle: string,
+): AiOcrResult {
+  const tenant_entries = results.flatMap((r) => r.tenant_entries)
+  const expense_entries = results.flatMap((r) => r.expense_entries)
+  const bank_entries = results.flatMap((r) => r.bank_entries)
+
+  let detected_type: OcrDocumentType
+  if (hint !== 'auto') {
+    detected_type = hint
+  } else {
+    const counts: Array<[OcrDocumentType, number]> = [
+      ['tenant_contract', tenant_entries.length],
+      ['expense', expense_entries.length],
+      ['bank_statement', bank_entries.length],
+    ]
+    counts.sort((a, b) => b[1] - a[1])
+    if (counts[0][1] > 0) {
+      detected_type = counts[0][0]
+    } else {
+      detected_type = results.find((r) => r.detected_type !== 'document_only')?.detected_type ?? 'document_only'
+    }
+  }
+
+  const rank: Record<AiOcrResult['confidence'], number> = { low: 0, medium: 1, high: 2 }
+  const confidence = results.reduce<AiOcrResult['confidence']>(
+    (acc, cur) => (rank[cur.confidence] < rank[acc] ? cur.confidence : acc),
+    'high',
+  )
+
+  const summaries = Array.from(new Set(results.map((r) => r.summary.trim()).filter(Boolean)))
+  const summary =
+    summaries.length > 0
+      ? `全${results.length}ページを読み取りました（${summaries.slice(0, 3).join(' / ')}${summaries.length > 3 ? ' ほか' : ''}）`
+      : `全${results.length}ページを読み取りました`
+
+  const notesList = Array.from(new Set(results.map((r) => (r.document_meta.notes ?? '').trim()).filter(Boolean)))
+  const document_meta: OcrDocumentMeta = {
+    title: results.find((r) => r.document_meta.title.trim())?.document_meta.title || fallbackTitle,
+    matched_category_id: results.find((r) => r.document_meta.matched_category_id)?.document_meta.matched_category_id ?? null,
+    issue_date: results.find((r) => r.document_meta.issue_date)?.document_meta.issue_date ?? null,
+    contract_end_date: results.find((r) => r.document_meta.contract_end_date)?.document_meta.contract_end_date ?? null,
+    notes: notesList.length > 0 ? notesList.join('\n') : null,
+  }
+
+  return {
+    detected_type,
+    confidence,
+    summary,
+    document_meta,
+    tenant_entries,
+    expense_entries,
+    bank_entries,
+  }
+}
+
+export async function runAiOcr({
+  images,
+  hint,
+  master,
+  categories,
+  fallbackTitle,
+  onProgress,
+}: {
+  images: string[]
+  hint: OcrDocumentTypeHint
+  master: Master
+  categories: RsDocumentCategory[]
+  fallbackTitle: string
+  onProgress?: (current: number, total: number) => void
+}): Promise<AiOcrResult> {
+  if (isDemoMode) {
+    throw new Error('デモモードでは AI 画像読み取りを利用できません。本番環境でログインして実行してください。')
+  }
+
+  const existing_properties = master.properties.map((p) => ({
+    id: p.id,
+    name: p.name,
+    rooms: master.rooms
+      .filter((r) => r.property_id === p.id)
+      .map((r) => ({ id: r.id, room_number: r.room_number })),
+  }))
+
+  const existing_categories = categories.map((c) => ({
+    id: c.id,
+    category_name: c.category_name,
+  }))
+
+  if (images.length <= 2) {
+    return invokeAiOcrSingle({
+      images,
+      hint,
+      existing_properties,
+      existing_categories,
+      master,
+      categories,
+      fallbackTitle,
+    })
+  }
+
+  const pageResults: AiOcrResult[] = []
+  for (let i = 0; i < images.length; i++) {
+    onProgress?.(i + 1, images.length)
+    try {
+      const pageResult = await invokeAiOcrSingle({
+        images: [images[i]],
+        hint,
+        existing_properties,
+        existing_categories,
+        master,
+        categories,
+        fallbackTitle,
+      })
+      pageResults.push(pageResult)
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err)
+      throw new Error(`${i + 1}/${images.length}ページ目の読み取りに失敗しました: ${msg}`)
+    }
+  }
+
+  return mergeOcrResults(pageResults, hint, fallbackTitle)
 }
 
 export function canAutoCommit(result: AiOcrResult, bankAccountId: string): boolean {
