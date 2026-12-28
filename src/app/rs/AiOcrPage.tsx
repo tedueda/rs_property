@@ -126,6 +126,7 @@ export function AiOcrPage() {
   const [autoWrite, setAutoWrite] = useState(false)
 
   const [analyzing, setAnalyzing] = useState(false)
+  const [analyzeProgress, setAnalyzeProgress] = useState<{ current: number; total: number } | null>(null)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
@@ -154,7 +155,7 @@ export function AiOcrPage() {
     setCommitted(null)
     setResult(null)
     try {
-      const imgs = await filesToOcrImages(incoming, 8)
+      const imgs = await filesToOcrImages(incoming, 20)
       if (!imgs.length) throw new Error('画像を読み込めませんでした')
       setFiles(incoming)
       setPreviewImages(imgs)
@@ -209,6 +210,7 @@ export function AiOcrPage() {
       return
     }
     setAnalyzing(true)
+    setAnalyzeProgress(null)
     setError(null)
     setNotice(null)
     setCommitted(null)
@@ -219,6 +221,7 @@ export function AiOcrPage() {
         master,
         categories,
         fallbackTitle: files[0]?.name || 'AI取込書類',
+        onProgress: (current, total) => setAnalyzeProgress({ current, total }),
       })
       setResult(ocrResult)
 
@@ -247,6 +250,7 @@ export function AiOcrPage() {
       setError(e instanceof Error ? e.message : String(e))
     } finally {
       setAnalyzing(false)
+      setAnalyzeProgress(null)
     }
   }
 
@@ -383,7 +387,7 @@ export function AiOcrPage() {
           >
             <Upload className="mb-2 h-8 w-8 text-blue-600" />
             <p className="text-sm font-medium text-gray-800">
-              クリックまたはドラッグ＆ドロップでファイルを選択（JPG / PNG / WebP / PDF・最大8ページ）
+              クリックまたはドラッグ＆ドロップでファイルを選択（JPG / PNG / WebP / PDF・最大20ページ）
             </p>
             <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
               <ClipboardPaste className="h-3.5 w-3.5" />
@@ -466,7 +470,9 @@ export function AiOcrPage() {
               {analyzing ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  AIが画像を読み取り中…
+                  {analyzeProgress
+                    ? `AIが読み取り中（${analyzeProgress.current}/${analyzeProgress.total}ページ）…`
+                    : 'AIが画像を読み取り中…'}
                 </>
               ) : (
                 <>

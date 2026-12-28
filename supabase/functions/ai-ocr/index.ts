@@ -243,7 +243,7 @@ serve(async (req) => {
       body: JSON.stringify({
         model: 'gpt-4o',
         temperature: 0.1,
-        max_tokens: 4096,
+        max_tokens: 16384,
         response_format: { type: 'json_object' },
         messages: [
           { role: 'system', content: systemPrompt },
@@ -262,15 +262,26 @@ serve(async (req) => {
     }
 
     const openaiData = await openaiRes.json()
-    const content = openaiData?.choices?.[0]?.message?.content
+    const choice = openaiData?.choices?.[0]
+    const finishReason = choice?.finish_reason
+    const content = choice?.message?.content
     if (typeof content !== 'string' || !content.trim()) {
       return jsonResponse({ error: 'AIから空の応答が返されました。' }, 502)
+    }
+
+    if (finishReason === 'length') {
+      console.error('OpenAI response truncated (finish_reason=length), content length:', content.length)
+      return jsonResponse(
+        { error: 'AIの出力が上限を超過して途中で切れました。ページ数を減らして再度お試しください。' },
+        502,
+      )
     }
 
     let parsed: unknown
     try {
       parsed = JSON.parse(content)
     } catch {
+      console.error('Failed to parse OpenAI JSON response:', { finishReason, length: content.length })
       return jsonResponse({ error: 'AIの応答をJSONとして解析できませんでした。' }, 502)
     }
 
